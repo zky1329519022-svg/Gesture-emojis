@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>手势动作表情包生成器 - 用手势触发你的热门表情包！</title>
-    <meta name="description" content="一款通过摄像头捕捉手势动作、实时匹配并融合经典网络表情包（熊猫头、Doge、Pepe等）的前端 AI 应用，支持自定义文字和黑白漫画滤镜。">
+    <title>手势动作表情包检索器 - 用手势动作瞬间获取表情包！</title>
+    <meta name="description" content="一款通过摄像头捕捉手势动作、实时智能匹配并展示对应经典网络热门表情包（熊猫头、Doge、Pepe等）的前端 AI 应用，支持一键下载与快速复制到剪贴板，方便聊天。">
     <link rel="stylesheet" href="style.css">
     
     <!-- 引入 MediaPipe Hands 必需依赖 -->
@@ -21,7 +21,7 @@
     <!-- 顶部导航栏 -->
     <header>
         <div class="logo">
-            <span class="logo-icon">🎬</span>
+            <span class="logo-icon">🎭</span>
             <span class="logo-text">Gesture Emojis</span>
         </div>
         <a href="https://github.com/zky1329519022-svg/Gesture-emojis.git" target="_blank" class="github-link">
@@ -43,16 +43,11 @@
                 <div class="camera-container">
                     <video id="webcam" playsinline muted></video>
                     <canvas id="canvas-overlay"></canvas>
-                    
-                    <!-- 倒计时动画 -->
-                    <div id="countdown-overlay" class="hidden">
-                        <span id="countdown-text">3</span>
-                    </div>
 
                     <!-- 初始未授权时的占位符 -->
                     <div id="camera-placeholder" class="camera-placeholder">
-                        <span class="placeholder-icon">🤖</span>
-                        <p style="font-weight: 600;">启动摄像头开始进行 AI 手势识别</p>
+                        <span class="placeholder-icon">🖐️</span>
+                        <p style="font-weight: 600;">启动摄像头开始进行 AI 手势动作捕捉</p>
                         <button id="btn-start" class="placeholder-btn">开启摄像头</button>
                     </div>
                 </div>
@@ -64,7 +59,7 @@
                         <div>
                             <div id="gesture-label" class="text-gray-400 font-medium">摄像头未开启</div>
                             <div style="font-size: 0.8rem; color: var(--color-muted); margin-top: 0.2rem;">
-                                💡 保持手势 1.5 秒即可自动触发倒计时拍照
+                                💡 在摄像头前摆出特定手势，右侧会自动高亮并切换对应表情包
                             </div>
                         </div>
                     </div>
@@ -79,11 +74,11 @@
             </div>
         </section>
 
-        <!-- 右侧：表情包生成器 -->
+        <!-- 右侧：表情包匹配与导出 -->
         <section class="generator-section">
             <!-- 预览窗口 -->
             <div class="glass-panel" style="display: flex; flex-direction: column; gap: 1.5rem;">
-                <h2 class="section-title"><span>🎨</span> 表情包预览与编辑</h2>
+                <h2 class="section-title"><span>🖼️</span> 匹配表情包预览</h2>
                 
                 <div class="preview-container">
                     <!-- 表情包渲染画布 500x500 -->
@@ -92,63 +87,63 @@
 
                 <!-- 控制按钮 -->
                 <div style="display: flex; gap: 1rem;">
-                    <button id="btn-capture" class="btn btn-primary" style="flex: 1;">
-                        <span>📸</span> 立即拍照合成
+                    <button id="btn-copy" class="btn btn-primary" style="flex: 1;">
+                        <span>📋</span> 一键复制表情包
                     </button>
                     <button id="btn-download" class="btn btn-secondary">
                         <span>💾</span> 下载图片
-                    </button>
-                    <button id="btn-copy" class="btn btn-secondary">
-                        <span>📋</span> 复制
                     </button>
                 </div>
             </div>
 
             <!-- 控制与设置面板 -->
-            <div id="control-panel" class="glass-panel opacity-50 pointer-events-none" style="display: flex; flex-direction: column; gap: 1.5rem; transition: opacity 0.3s;">
-                <h2 class="section-title"><span>⚙️</span> 自定义参数配置</h2>
+            <div id="control-panel" class="glass-panel opacity-50 pointer-events-none" style="display: flex; flex-direction: column; gap: 1.2rem; transition: opacity 0.3s;">
+                <h2 class="section-title"><span>⚙️</span> 表情包库与二次创作</h2>
 
                 <!-- 模板选择器 -->
                 <div class="template-selector">
-                    <span style="font-size: 0.875rem; color: var(--color-muted);">选择表情包底图模板:</span>
-                    <div id="template-list" class="template-grid">
-                        <div class="template-card border-purple-500 scale-105 shadow-purple-500/20" data-key="panda">
-                            <img src="assets/panda_template.jpg" alt="经典熊猫头">
-                            <span>经典熊猫头</span>
+                    <span style="font-size: 0.875rem; color: var(--color-muted);">手动切换表情包（动作匹配时会自动切换）:</span>
+                    <div id="template-list" class="template-grid" style="grid-template-columns: repeat(4, 1fr); gap: 0.75rem;">
+                        <div class="template-card border-purple-500 scale-105 shadow-purple-500/20" data-key="panda_victory">
+                            <img src="assets/panda_victory.jpg" alt="耶">
+                            <span>经典 耶</span>
                         </div>
-                        <div class="template-card" data-key="doge">
-                            <img src="assets/doge_template.jpg" alt="神烦狗 Doge">
-                            <span>神烦狗 Doge</span>
+                        <div class="template-card" data-key="doge_thumbs_up">
+                            <img src="assets/doge_thumbs_up.jpg" alt="点赞">
+                            <span>给力点赞</span>
                         </div>
-                        <div class="template-card" data-key="pepe">
-                            <img src="assets/pepe_template.jpg" alt="悲伤蛙 Pepe">
-                            <span>悲伤蛙 Pepe</span>
+                        <div class="template-card" data-key="pepe_heart">
+                            <img src="assets/pepe_heart.jpg" alt="比心">
+                            <span>可爱比心</span>
+                        </div>
+                        <div class="template-card" data-key="panda_ok">
+                            <img src="assets/panda_ok.jpg" alt="OK">
+                            <span>没问题 OK</span>
+                        </div>
+                        <div class="template-card" data-key="doge_rock">
+                            <img src="assets/doge_rock.jpg" alt="摇滚">
+                            <span>燥起来 Rock</span>
+                        </div>
+                        <div class="template-card" data-key="pepe_fist">
+                            <img src="assets/pepe_fist.jpg" alt="拳头">
+                            <span>奥利给 Fist</span>
+                        </div>
+                        <div class="template-card" data-key="panda_open">
+                            <img src="assets/panda_open.jpg" alt="摊手">
+                            <span>拿来吧你</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 参数编辑表单 -->
+                <!-- 参数编辑表单 (二次创作) -->
                 <div class="control-grid">
-                    <!-- 吐槽文字输入 -->
                     <div class="input-group">
-                        <label for="meme-text">吐槽文字 (表情包文案):</label>
+                        <label for="meme-text">附加自定义文字 (可选，可在表情包顶部添加二次配文):</label>
                         <div class="input-row">
-                            <input type="text" id="meme-text" class="text-input" placeholder="输入表情包文字...">
-                            <input type="color" id="text-color" class="color-picker" value="#000000" title="文字颜色">
-                        </div>
-                    </div>
-
-                    <!-- 字体大小与黑白阈值 -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-                        <div class="input-group">
-                            <label for="text-size">文字大小 (px):</label>
-                            <input type="range" id="text-size" min="20" max="60" value="38">
-                        </div>
-                        <div class="input-group">
-                            <label for="binary-threshold">漫画阈值 (光线偏暗时调低):</label>
-                            <div class="slider-container">
-                                <input type="range" id="binary-threshold" min="50" max="200" value="115">
-                                <span id="threshold-value" style="font-size: 0.875rem; min-width: 25px;">115</span>
+                            <input type="text" id="meme-text" class="text-input" placeholder="写点好玩的弹幕...">
+                            <input type="color" id="text-color" class="color-picker" value="#ffffff" title="文字颜色">
+                            <div class="input-group" style="flex: 1; max-width: 150px;">
+                                <input type="range" id="text-size" min="20" max="60" value="32" title="字号">
                             </div>
                         </div>
                     </div>
@@ -159,7 +154,7 @@
 
     <!-- 页脚 -->
     <footer>
-        <p>Gesture Emojis Generator © 2026 | Powered by MediaPipe & HTML5 Canvas</p>
+        <p>Gesture Emojis Retrieval © 2026 | Powered by MediaPipe & HTML5 Canvas</p>
         <p style="font-size: 0.75rem; margin-top: 0.5rem; color: #4b5563;">
             由 Cloudflare Pages 全球 CDN 加速部署托管
         </p>
